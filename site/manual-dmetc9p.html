@@ -266,7 +266,6 @@ details.qa .a > :last-child{margin-bottom:0}
           <tr><td><a href="https://embed.kumu.io/60df0d9cd82ddb8ef5518e544d696fa7" target="_blank" rel="noopener noreferrer">Kumu のマップ</a></td><td>探索用のネットワーク図。論点のつながりをたどって見る</td></tr>
           <tr><td><a href="https://docs.google.com/forms/d/e/1FAIpQLSfOYr0s4RfBfvcTLm4szYQKq6bH-90AHkR0yhGDKkmlgIF8iQ/viewform" target="_blank" rel="noopener noreferrer">意見フォーム</a></td><td>意見を書く。サイトのボタンから開けば論点が入った状態で開く</td></tr>
           <tr><td>公開用スプレッドシート</td><td>「omfy 論点マップ（公開用）」。メンバーには Google ドライブで共有済み（ドライブの「共有アイテム」で探す）</td></tr>
-          <tr><td><a href="https://github.com/kyosinaga628-lab/omfy-energy-map" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a></td><td>サイトのファイルと毎晩の控え。削除・訂正の申請（Issues）もここ</td></tr>
         </tbody>
       </table>
     </div>
@@ -282,7 +281,7 @@ details.qa .a > :last-child{margin-bottom:0}
         </tbody>
       </table>
     </div>
-    <p class="small muted">2026年11月時点では、モデレータは未選任で、技術担当の吉永が兼ねています。</p>
+    <p class="small muted">2026年11月時点では、モデレータは未選任で、技術担当が兼ねています。</p>
   </section>
 
   <!-- ===================================================== ルール -->
@@ -516,7 +515,7 @@ details.qa .a > :last-child{margin-bottom:0}
     </ul>
 
     <h3 class="h" id="d-delete">削除・訂正の申請に応える</h3>
-    <p>申請は、GitHub の <a href="https://github.com/kyosinaga628-lab/omfy-energy-map/issues" target="_blank" rel="noopener noreferrer">Issues</a> か、メンバー経由で届きます。<strong>本人（未成年は保護者も）からの申請には、すぐに対応します。</strong></p>
+    <p>申請は、<a href="https://note.com/apt_coyote2167" target="_blank" rel="noopener noreferrer">omfy の note</a> の問い合わせか、メンバー経由で届きます。<strong>本人（未成年は保護者も）からの申請には、すぐに対応します。</strong></p>
     <ol class="steps">
       <li>申請の対象の行を特定する（記入日・ハンドル・主張の書き出しで探す）</li>
       <li>訂正なら行を直す。削除なら行を削除する（行ごと削除し、空の行を残さない）</li>
@@ -544,7 +543,7 @@ details.qa .a > :last-child{margin-bottom:0}
           <tr><td>Apps Script（omfy_setup.gs）</td><td>公開用シートの「拡張機能 → Apps Script」</td><td>v1.7（2026-11-15）。入力規則、条件付き書式、Kumu 用数式、フォーム、自動更新</td></tr>
           <tr><td>意見フォーム</td><td>共有アカウントのドライブ</td><td>回答は送信時のトリガーで「意見」シートに書き写す。回答の控えはフォームの「回答」タブにだけ残る</td></tr>
           <tr><td>公開 CSV</td><td>シートの「ファイル → 共有 → ウェブに公開」</td><td>論点・意見・属性マスタの 3 枚。URL はサイトの <code>site/common.js</code> の先頭 1 か所</td></tr>
-          <tr><td>サイト</td><td>GitHub Pages（リポジトリ omfy-energy-map）</td><td>はじめに／俯瞰／詳細／このマニュアル。開くたびに公開 CSV を読む</td></tr>
+          <tr><td>サイト</td><td>Vercel（リポジトリ omfy-energy-map）</td><td>はじめに／俯瞰／詳細／このマニュアル。開くたびに公開 CSV を読む</td></tr>
           <tr><td>毎晩の控え</td><td>GitHub Actions（nightly-snapshot）</td><td>毎晩 3 時に <code>data/latest/</code> へ 3 つの CSV を保存。差分は履歴で見られる</td></tr>
           <tr><td>Kumu</td><td>共有アカウントの公開プロジェクト</td><td>Elements / Connections シートを読む。ページを開き直すと最新になる</td></tr>
         </tbody>
@@ -593,7 +592,7 @@ details.qa .a > :last-child{margin-bottom:0}
     <ol class="steps">
       <li>リポジトリの最新を取得し、<code>site/</code> と README だけを直す<span class="muted"><code>data/latest/</code> は毎晩 Actions が書き換えるので、手では触らない。</span></li>
       <li>手元で確かめる: リポジトリ直下で <code>python -m http.server</code> を実行し、ブラウザで <code>http://localhost:8000/site/</code> を開く<span class="muted">ファイルを直接開く（file://）と CSV の取得に失敗する。</span></li>
-      <li>コミットして push する<span class="muted">数分で GitHub Pages に反映。公開 CSV の URL を変えるときは <code>site/common.js</code> の先頭だけ直す。</span></li>
+      <li>コミットして push する<span class="muted">数分でサイトに反映。公開 CSV の URL を変えるときは <code>site/common.js</code> の先頭だけ直す。</span></li>
       <li>画面の見た目を変えたら、ガイドのカードの画像（<code>site/assets/view-*.webp</code>）を撮り直す</li>
     </ol>
     <div class="box-tip"><p>このマニュアル自体もリポジトリの <code>site/</code> にあります。他のページからリンクしないでください（限定公開のため）。手順や画面が変わったら、ここも直して最終更新の日付を変えます。</p></div>
@@ -621,8 +620,8 @@ details.qa .a > :last-child{margin-bottom:0}
       <h2 id="h-contact">問い合わせ先</h2>
     </div>
     <div class="panel">
-      <p>書き方、論点の追加、削除・訂正の申請、仕組みの不具合は、すべて<strong>吉永（技術担当・モデレータ兼務）</strong>まで、omfy のいつもの連絡手段でお知らせください。</p>
-      <p class="small muted">一般の方からの削除・訂正の申請は、GitHub の Issues でも受け付けています。</p>
+      <p>書き方、論点の追加、削除・訂正の申請、仕組みの不具合は、すべて<strong>技術担当（モデレータ兼務）</strong>まで、omfy のいつもの連絡手段でお知らせください。</p>
+      <p class="small muted">一般の方からの削除・訂正の申請は、omfy の note の問い合わせでも受け付けています。</p>
     </div>
   </section>
 
